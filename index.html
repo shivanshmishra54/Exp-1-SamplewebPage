@@ -1,12 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-    <title>Exp-1/WebPage-For-Github</title>
+    <meta name="description" content="Solar energy overview, benefits, and a simple solar panel calculator">
+    <title>Solar Energy — Solar Power & Panels</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <h1>This is a web Page for Github</h1>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="logo">SolarSpark</h1>
+            <nav>
+                <ul class="nav">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#how">How It Works</a></li>
+                    <li><a href="#benefits">Benefits</a></li>
+                    <li><a href="#calculator">Calculator</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <h2>Clean, abundant solar energy for everyday life</h2>
+                    <p>Learn how solar panels convert sunlight into electricity, explore benefits, and estimate a system sized for your needs with our simple calculator.</p>
+                    <a class="btn" href="#calculator">Try the Calculator</a>
+                </div>
+                <div class="hero-art" aria-hidden="true">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="g" x1="0" x2="1">
+                                <stop offset="0" stop-color="#ffd54a"/>
+                                <stop offset="1" stop-color="#ff7043"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="10" y="40" width="180" height="100" rx="6" fill="#263238"/>
+                        <rect x="20" y="50" width="160" height="80" rx="4" fill="#102027"/>
+                        <g fill="#90caf9">
+                            <rect x="30" y="55" width="12" height="70"/>
+                            <rect x="46" y="55" width="12" height="70"/>
+                            <rect x="62" y="55" width="12" height="70"/>
+                            <rect x="78" y="55" width="12" height="70"/>
+                            <rect x="94" y="55" width="12" height="70"/>
+                            <rect x="110" y="55" width="12" height="70"/>
+                            <rect x="126" y="55" width="12" height="70"/>
+                            <rect x="142" y="55" width="12" height="70"/>
+                        </g>
+                        <circle cx="160" cy="45" r="18" fill="url(#g)"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="container section">
+            <h3>About Solar Energy</h3>
+            <p>Solar energy uses sunlight to generate electricity through photovoltaic (PV) panels. It's renewable, silent, and requires little maintenance. Modern rooftops and solar farms capture sunlight and help reduce reliance on fossil fuels.</p>
+        </section>
+
+        <section id="how" class="container section">
+            <h3>How Solar Panels Work</h3>
+            <ol>
+                <li>Sunlight hits PV cells and frees electrons.</li>
+                <li>Electrons flow as direct current (DC) electricity.</li>
+                <li>An inverter converts DC to alternating current (AC) for home use.</li>
+                <li>Excess energy can be stored or fed back to the grid.</li>
+            </ol>
+        </section>
+
+        <section id="benefits" class="container section">
+            <h3>Benefits of Solar Power</h3>
+            <ul class="benefits">
+                <li>Reduces electricity bills</li>
+                <li>Low operating cost and maintenance</li>
+                <li>Reduces carbon footprint</li>
+                <li>Energy independence and resilience</li>
+            </ul>
+        </section>
+
+        <section id="calculator" class="container section calculator-section">
+            <h3>Solar Panel Calculator</h3>
+            <p>Estimate how many panels you'll need based on your daily energy use.</p>
+            <form id="solar-form" class="calculator" onsubmit="return false;">
+                <label>Daily energy use (kWh/day)
+                    <input type="number" id="daily-kwh" min="0" step="0.1" value="20" required>
+                </label>
+                <label>Average peak sun hours per day
+                    <input type="number" id="sun-hours" min="0" step="0.1" value="4">
+                </label>
+                <label>Panel wattage (W)
+                    <input type="number" id="panel-watt" min="50" step="10" value="330">
+                </label>
+                <label>System losses (%)
+                    <input type="number" id="losses" min="0" max="50" step="1" value="14">
+                </label>
+                <div class="actions">
+                    <button id="calc-btn" class="btn">Calculate</button>
+                </div>
+                <div id="result" class="result" aria-live="polite"></div>
+            </form>
+            <p class="note">Tip: Peak sun hours vary by location; use local solar maps for better estimates.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <small>© <span id="year"></span> SolarSpark — Learn more about solar energy.</small>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
